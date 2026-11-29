@@ -1,1 +1,4 @@
 allow fsck_untrusted sysfs_block:file r_file_perms;
+
+# exfatprogs reads partition geometry through /sys/dev/block symlink targets.
+r_dir_file(fsck_untrusted, sysfs_mmc_host)
