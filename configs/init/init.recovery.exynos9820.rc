@@ -5,3 +5,23 @@ on init
 
 on fs && property:ro.boot.super_partition=*
     symlink /dev/block/by-name/${ro.boot.super_partition} /dev/block/by-name/super
+
+# microSD card: offered to the connected computer as a removable USB drive,
+# next to adb. vendor.sdcard_watch follows card insertion and removal and
+# names the card in debug.recovery.sdcard ("none" without a card); init then
+# swaps the medium of the drive, so a card can be changed while connected.
+on fs && property:sys.usb.configfs=1
+    mkdir /config/usb_gadget/g1/functions/mass_storage.0
+    write /config/usb_gadget/g1/functions/mass_storage.0/lun.0/removable 1
+    symlink /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/configs/b.1/f2
+    start vendor.sdcard_watch
+
+on property:debug.recovery.sdcard=*
+    write /config/usb_gadget/g1/functions/mass_storage.0/lun.0/forced_eject 1
+    write /config/usb_gadget/g1/functions/mass_storage.0/lun.0/file /dev/block/${debug.recovery.sdcard}
+
+service vendor.sdcard_watch /system/bin/sh -c "s=x; while :; do n=none; for d in /sys/block/mmcblk*; do [ -e $$d ] && n=$${d##*/} && break; done; if [ $$n != $$s ]; then setprop debug.recovery.sdcard $$n; s=$$n; fi; sleep 1; done"
+    user shell
+    group shell
+    seclabel u:r:shell:s0
+    disabled

@@ -12,3 +12,9 @@ allow init sysfs_block_writable:file rw_file_perms;
 
 # A first-stage debug node may survive into a user-build second-stage init.
 allow init kmsg_debug_device:chr_file { relabelto w_file_perms };
+
+# Recovery hands the microSD card to the USB mass storage function; the kernel
+# opens it for read and write in the context of init writing lun.0/file.
+recovery_only(`
+  allow init sdcard_block_device:blk_file rw_file_perms;
+')

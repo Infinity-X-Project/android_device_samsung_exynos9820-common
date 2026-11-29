@@ -18,3 +18,9 @@ r_dir_file(kernel, sysfs_sec_key);
 # Direct firmware loads from /vendor/firmware (Wi-Fi, camera, speaker amps) are checked
 # against the firmware file label; without this they fall back to the ueventd loader.
 allow kernel vendor_firmware_file:system firmware_load;
+
+# The USB mass storage function reads and writes the microSD card it was
+# handed in recovery from its own kernel thread.
+recovery_only(`
+  allow kernel sdcard_block_device:blk_file rw_file_perms;
+')
