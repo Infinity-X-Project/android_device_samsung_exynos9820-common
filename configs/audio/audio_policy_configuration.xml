@@ -142,9 +142,9 @@
                 <route type="mix" sink="Bt Sco Car Kit"
                        sources="primary-out,deep-buffer,fast"/>
                 <route type="mix" sink="USB Device Out"
-                       sources="primary-out,fast" />
+                       sources="primary-out,deep-buffer,fast" />
                 <route type="mix" sink="USB Headset Out"
-                       sources="primary-out,fast" />
+                       sources="primary-out,deep-buffer,fast" />
                 <route type="mix" sink="primary-in"
                        sources="Built-In Mic,Wired Headset Mic,Bt Sco Headset Mic,Aux Device In,Voice Call Mic,FM Mic,USB Device In,USB Headset In"/>
             </routes>
