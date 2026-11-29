@@ -14,3 +14,7 @@ allow kernel app_efs_file:dir create_dir_perms;
 allow kernel app_efs_file:file create_file_perms;
 
 r_dir_file(kernel, sysfs_sec_key);
+
+# Direct firmware loads from /vendor/firmware (Wi-Fi, camera, speaker amps) are checked
+# against the firmware file label; without this they fall back to the ueventd loader.
+allow kernel vendor_firmware_file:system firmware_load;
