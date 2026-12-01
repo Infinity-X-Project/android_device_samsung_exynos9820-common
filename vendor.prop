@@ -86,5 +86,9 @@ ro.product_ship=true
 # If not set or set to 0, only the BT.601 colorspace is used.
 ro.vendor.cscsupported=1
 
+## Thermal HAL
+# Use polling for kernel-governed thermal zones without rewriting their trips.
+persist.vendor.enable.thermal.genl=false
+
 ## Wi-Fi Direct
 wifi.direct.interface=p2p-dev-wlan0

@@ -13,7 +13,8 @@
                 115.0
             ],
             "VrThreshold": "NAN",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "Monitor": true
         },
         {
             "Name": "MID",
@@ -28,7 +29,8 @@
                 115.0
             ],
             "VrThreshold": "NAN",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "Monitor": true
         },
         {
             "Name": "LITTLE",
@@ -43,7 +45,8 @@
                 115.0
             ],
             "VrThreshold": "NAN",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "Monitor": true
         },
         {
             "Name": "G3D",
@@ -58,7 +61,8 @@
                 115.0
             ],
             "VrThreshold": "NAN",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "Monitor": true
         },
         {
             "Name": "ISP",
@@ -73,7 +77,8 @@
                 115.0
             ],
             "VrThreshold": "NAN",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "Monitor": true
         },
         {
             "Name": "ac",
@@ -137,5 +142,8 @@
             "Name": "thermal-isp-0",
             "Type": "COMPONENT"
         }
-    ]
+    ],
+    "LogInfo": {
+        "LogIntervalMs": 300000
+    }
 }
