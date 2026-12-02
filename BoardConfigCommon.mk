@@ -153,7 +153,7 @@ BOARD_VENDOR := samsung
 TARGET_SOC := exynos9820
 # Keep the normal Mali policy unchanged. An eventual coherent Panfrost test
 # image must request the already implemented linear sharing policy.
-ifeq ($(EXYNOS9820_ACTIVATE_PANFROST),true)
+ifeq ($(EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS),true)
 BOARD_EXYNOS_PANFROST_LINEAR_BUFFERS := true
 endif
 include hardware/samsung_slsi-linaro/config/BoardConfig9820.mk
