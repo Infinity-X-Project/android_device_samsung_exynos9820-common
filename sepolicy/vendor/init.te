@@ -18,3 +18,6 @@ allow init kmsg_debug_device:chr_file { relabelto w_file_perms };
 recovery_only(`
   allow init sdcard_block_device:blk_file rw_file_perms;
 ')
+
+# Restore the battery cycle count saved at the last shutdown (init.samsung.rc).
+allow init sysfs_battery_writable:file w_file_perms;

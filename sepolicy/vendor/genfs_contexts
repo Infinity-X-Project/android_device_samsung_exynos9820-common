@@ -39,6 +39,7 @@ genfscon sysfs /devices/platform/188d0000.mfc/video4linux/video8/name           
 genfscon sysfs /devices/platform/19030000.decon_f/psr_info                                                              u:object_r:sysfs_decon:s0
 genfscon sysfs /devices/platform/19030000.decon_f/vsync                                                                 u:object_r:sysfs_decon_writable:s0
 genfscon sysfs /devices/platform/19050000.decon_t/vsync                                                                 u:object_r:sysfs_decon_writable:s0
+genfscon sysfs /devices/platform/battery/power_supply/battery/battery_cycle                                             u:object_r:sysfs_battery_writable:s0
 genfscon sysfs /devices/platform/battery/power_supply/battery/wc_tx_en                                                  u:object_r:sysfs_battery_writable:s0
 genfscon sysfs /devices/platform/bluetooth/rfkill/rfkill0/state                                                         u:object_r:sysfs_bt_writable:s0
 genfscon sysfs /devices/system/chip-id/revision                                                                         u:object_r:sysfs_chipid:s0
