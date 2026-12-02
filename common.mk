@@ -126,6 +126,16 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service
 
 # Graphics
+# Package Mesa for both configured Android ABIs without changing driver selection.
+include device/samsung/exynos9820-common/panfrost-build.mk
+ifeq ($(EXYNOS9820_PACKAGE_PANFROST),true)
+PRODUCT_PACKAGES += \
+    libgallium_dri \
+    libEGL_mesa \
+    libGLESv1_CM_mesa \
+    libGLESv2_mesa \
+    vulkan.panfrost
+endif
 # Device uses high-density artwork where available
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := 400dpi

@@ -107,6 +107,19 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOARD_USES_DOZEMODE := true
 TARGET_USES_VULKAN := true
 
+# Build the unmodified upstream Mesa Android modules alongside Mali.
+include device/samsung/exynos9820-common/panfrost-build.mk
+ifeq ($(EXYNOS9820_PACKAGE_PANFROST),true)
+BOARD_MESA3D_USES_MESON_BUILD := true
+BOARD_MESA3D_GALLIUM_DRIVERS := panfrost
+BOARD_MESA3D_VULKAN_DRIVERS := panfrost
+BOARD_MESA3D_BUILD_LIBGBM := false
+# Mali-G76 uses the existing C Bifrost compiler, not the optional Rust backend.
+# The upstream Android cross build disables LLVM for Panfrost; use its
+# supported native compiler discovery rather than modifying Mesa's build.
+BOARD_MESA3D_MESON_ARGS += -Dmesa-clc=system -Dprecomp-compiler=system -Dpanfrost-rust=false -Dgallium-rusticl=false
+endif
+
 ## Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_NO_GCC := true
