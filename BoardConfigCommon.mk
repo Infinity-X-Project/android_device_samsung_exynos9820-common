@@ -155,6 +155,13 @@ include hardware/samsung_slsi-linaro/config/BoardConfig9820.mk
 
 ## Properties
 TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
+# Keep driver selection in exactly one property fragment. The activation
+# guard in panfrost-build.mk still rejects the experimental selection.
+ifeq ($(EXYNOS9820_ACTIVATE_PANFROST),true)
+TARGET_VENDOR_PROP += $(COMMON_PATH)/panfrost-render-test.prop
+else
+TARGET_VENDOR_PROP += $(COMMON_PATH)/mali-graphics.prop
+endif
 
 ## Ramdisk
 # The kernel Image is shipped uncompressed (about 52 MB, as in the stock boot
@@ -185,6 +192,11 @@ include device/lineage/sepolicy/libion/sepolicy.mk
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+# The shared Samsung policy already labels /dev/dri as gpu_device.
+# Add only the Mesa-specific library contexts for packaging builds.
+ifeq ($(EXYNOS9820_PACKAGE_PANFROST),true)
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/panfrost/vendor
+endif
 
 ## USB
 $(call soong_config_set,samsungUsbGadgetVars,gadget_name,10c00000.dwc3)

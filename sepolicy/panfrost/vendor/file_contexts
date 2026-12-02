@@ -1,0 +1,6 @@
+# EGL modules under /vendor/lib*/egl use the platform's existing label.
+# Mesa Android installs these additional same-process graphics libraries
+# outside the EGL directory. Keep the rules restricted to exact basenames.
+/(vendor|system/vendor)/lib(64)?/libgallium_dri\.so    u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/hw/vulkan\.panfrost\.so    u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libdrm\.so    u:object_r:same_process_hal_file:s0
