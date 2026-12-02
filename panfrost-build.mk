@@ -3,6 +3,7 @@
 # native tools and dependencies available. This does not activate Panfrost.
 EXYNOS9820_PACKAGE_PANFROST ?= false
 EXYNOS9820_ACTIVATE_PANFROST ?= false
+EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE ?= false
 
 ifneq ($(EXYNOS9820_PACKAGE_PANFROST),false)
 ifneq ($(EXYNOS9820_PACKAGE_PANFROST),true)
@@ -13,4 +14,13 @@ endif
 # Activation remains blocked until the kernel and vendor ABI gates pass.
 ifneq ($(EXYNOS9820_ACTIVATE_PANFROST),false)
 $(error Exynos9820 Panfrost activation requires the validated kernel and graphics stack)
+endif
+
+ifneq ($(EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE),false)
+ifneq ($(EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE),true)
+$(error EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE must be true or false)
+endif
+ifneq ($(EXYNOS9820_PACKAGE_PANFROST),true)
+$(error ToF bridge packaging requires Mesa packaging)
+endif
 endif

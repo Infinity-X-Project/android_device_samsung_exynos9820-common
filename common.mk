@@ -136,6 +136,12 @@ PRODUCT_PACKAGES += \
     libGLESv2_mesa \
     vulkan.panfrost
 endif
+# Compile the distinct, unbound ToF ABI bridge only in explicit packaging
+# builds. It cannot replace the proprietary camera dependency by itself.
+ifeq ($(EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE),true)
+PRODUCT_SOONG_NAMESPACES += hardware/samsung_slsi-linaro/graphics
+PRODUCT_PACKAGES += libpanfrost_tof_opencl
+endif
 # Device uses high-density artwork where available
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := 400dpi
