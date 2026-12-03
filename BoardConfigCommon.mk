@@ -202,6 +202,9 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 ifeq ($(EXYNOS9820_PACKAGE_PANFROST),true)
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/panfrost/vendor
 endif
+ifeq ($(EXYNOS9820_PACKAGE_PANFROST_RUSTICL),true)
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/panfrost-rusticl/vendor
+endif
 
 ## USB
 $(call soong_config_set,samsungUsbGadgetVars,gadget_name,10c00000.dwc3)

@@ -145,7 +145,10 @@ PRODUCT_PACKAGES += \
     panfrost_rusticl_clang \
     panfrost_rusticl_drm \
     panfrost_rusticl_loader \
-    panfrost_rusticl_provider
+    panfrost_rusticl_provider \
+    panfrost_rusticl_linkcheck
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/panfrost-rusticl/rusticl.icd:$(TARGET_COPY_OUT_VENDOR)/etc/panfrost-rusticl/icd/rusticl.icd
 endif
 # Compile the distinct, unbound ToF ABI bridge only in explicit packaging
 # builds. It cannot replace the proprietary camera dependency by itself.

@@ -1,0 +1,9 @@
+# No boot trigger. Relocations and symbols only; no GPU work.
+service vendor.panfrost-rusticl-linkcheck /vendor/bin/panfrost_rusticl_linkcheck
+    class late_start
+    user nobody
+    group nobody
+    disabled
+    oneshot
+    setenv LD_LIBRARY_PATH /vendor/lib64/panfrost-rusticl
+    setenv OCL_ICD_VENDORS /vendor/etc/panfrost-rusticl/icd
