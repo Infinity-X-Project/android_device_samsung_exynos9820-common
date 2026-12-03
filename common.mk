@@ -136,6 +136,17 @@ PRODUCT_PACKAGES += \
     libGLESv2_mesa \
     vulkan.panfrost
 endif
+# Keep all Rusticl SONAMEs out of the normal vendor library directory.
+ifeq ($(EXYNOS9820_PACKAGE_PANFROST_RUSTICL),true)
+PRODUCT_PACKAGES += \
+    panfrost_rusticl_cxx \
+    panfrost_rusticl_llvm \
+    panfrost_rusticl_spirv \
+    panfrost_rusticl_clang \
+    panfrost_rusticl_drm \
+    panfrost_rusticl_loader \
+    panfrost_rusticl_provider
+endif
 # Compile the distinct, unbound ToF ABI bridge only in explicit packaging
 # builds. It cannot replace the proprietary camera dependency by itself.
 ifeq ($(EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE),true)
