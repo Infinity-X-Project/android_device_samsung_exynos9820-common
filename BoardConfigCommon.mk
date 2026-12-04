@@ -109,6 +109,9 @@ TARGET_USES_VULKAN := true
 
 # Build the unmodified upstream Mesa Android modules alongside Mali.
 include device/samsung/exynos9820-common/panfrost-build.mk
+# Couple Memtrack selection to GPU activation, not Mesa packaging or a
+# readable runtime property. The existing activation guard is unchanged.
+$(call soong_config_set_bool,exynos9820_panfrost,memtrack_provider,$(EXYNOS9820_ACTIVATE_PANFROST))
 ifeq ($(EXYNOS9820_PACKAGE_PANFROST),true)
 BOARD_MESA3D_USES_MESON_BUILD := true
 BOARD_MESA3D_GALLIUM_DRIVERS := panfrost
