@@ -1,0 +1,4 @@
+# Only the existing Memtrack HAL may open and query the dedicated provider.
+type vendor_panfrost_memtrack_device, dev_type;
+allow hal_memtrack_default vendor_panfrost_memtrack_device:chr_file { getattr open read ioctl };
+allowxperm hal_memtrack_default vendor_panfrost_memtrack_device:chr_file ioctl 0xb720;

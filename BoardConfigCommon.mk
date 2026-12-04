@@ -111,6 +111,9 @@ TARGET_USES_VULKAN := true
 # emulator drivers, so Mesa Panfrost is cross-built with the NDK and shipped
 # as prebuilts (vendor/samsung/exynos9820-common/panfrost-mesa).
 include device/samsung/exynos9820-common/panfrost-build.mk
+# Couple Memtrack selection to GPU activation, not Mesa packaging or a
+# readable runtime property. The existing activation guard is unchanged.
+$(call soong_config_set_bool,exynos9820_panfrost,memtrack_provider,$(EXYNOS9820_ACTIVATE_PANFROST))
 
 ## Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
