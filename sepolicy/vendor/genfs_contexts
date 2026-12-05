@@ -30,9 +30,6 @@ genfscon sysfs /devices/platform/15d60000.hsi2c/i2c-17/17-0066/max77705-fuelgaug
 # The wireless charger is the only device on this controller; its i2c bus number depends on probe order
 genfscon sysfs /devices/platform/15d70000.hsi2c                                                                  u:object_r:sysfs_battery:s0
 genfscon sysfs /devices/platform/sec-direct-charger/power_supply/sec-direct-charger/type                                u:object_r:sysfs_battery:s0
-genfscon sysfs /devices/platform/18500000.mali/dma_buf_gpu_mem                                                          u:object_r:sysfs_gpu:s0
-genfscon sysfs /devices/platform/18500000.mali/total_gpu_mem                                                            u:object_r:sysfs_gpu:s0
-genfscon sysfs /devices/platform/18500000.mali/kprcs                                                                    u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/188d0000.mfc/video4linux/video6/name                                                   u:object_r:sysfs_v4l:s0
 genfscon sysfs /devices/platform/188d0000.mfc/video4linux/video7/name                                                   u:object_r:sysfs_v4l:s0
 genfscon sysfs /devices/platform/188d0000.mfc/video4linux/video8/name                                                   u:object_r:sysfs_v4l:s0
