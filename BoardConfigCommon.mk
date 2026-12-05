@@ -107,18 +107,10 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOARD_USES_DOZEMODE := true
 TARGET_USES_VULKAN := true
 
-# Build the unmodified upstream Mesa Android modules alongside Mali.
+# Panfrost GPU stack. external/mesa3d only generates Soong modules for the
+# emulator drivers, so Mesa Panfrost is cross-built with the NDK and shipped
+# as prebuilts (vendor/samsung/exynos9820-common/panfrost-mesa).
 include device/samsung/exynos9820-common/panfrost-build.mk
-ifeq ($(EXYNOS9820_PACKAGE_PANFROST),true)
-BOARD_MESA3D_USES_MESON_BUILD := true
-BOARD_MESA3D_GALLIUM_DRIVERS := panfrost
-BOARD_MESA3D_VULKAN_DRIVERS := panfrost
-BOARD_MESA3D_BUILD_LIBGBM := false
-# Mali-G76 uses the existing C Bifrost compiler, not the optional Rust backend.
-# The upstream Android cross build disables LLVM for Panfrost; use its
-# supported native compiler discovery rather than modifying Mesa's build.
-BOARD_MESA3D_MESON_ARGS += -Dmesa-clc=system -Dprecomp-compiler=system -Dpanfrost-rust=false -Dgallium-rusticl=false
-endif
 
 ## Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
@@ -151,8 +143,7 @@ BOARD_ROOT_EXTRA_FOLDERS := efs
 ## Platform
 BOARD_VENDOR := samsung
 TARGET_SOC := exynos9820
-# Keep the normal Mali policy unchanged. An eventual coherent Panfrost test
-# image must request the already implemented linear sharing policy.
+# Mesa imports gralloc buffers through its linear fallback path.
 ifeq ($(EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS),true)
 BOARD_EXYNOS_PANFROST_LINEAR_BUFFERS := true
 endif
@@ -160,13 +151,7 @@ include hardware/samsung_slsi-linaro/config/BoardConfig9820.mk
 
 ## Properties
 TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
-# Keep driver selection in exactly one property fragment. The activation
-# guard in panfrost-build.mk still rejects the experimental selection.
-ifeq ($(EXYNOS9820_ACTIVATE_PANFROST),true)
-TARGET_VENDOR_PROP += $(COMMON_PATH)/panfrost-render-test.prop
-else
-TARGET_VENDOR_PROP += $(COMMON_PATH)/mali-graphics.prop
-endif
+TARGET_VENDOR_PROP += $(COMMON_PATH)/panfrost-graphics.prop
 
 ## Ramdisk
 # The kernel Image is shipped uncompressed (about 52 MB, as in the stock boot

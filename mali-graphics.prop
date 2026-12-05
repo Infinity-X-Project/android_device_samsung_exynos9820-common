@@ -1,3 +1,0 @@
-# Default GPU driver selection.
-ro.hardware.egl=mali
-ro.hardware.vulkan=mali

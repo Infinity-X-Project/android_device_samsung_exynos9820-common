@@ -1,3 +1,0 @@
-# Candidate graphics driver selection; not included by the current build.
-ro.hardware.egl=mesa
-ro.hardware.vulkan=panfrost

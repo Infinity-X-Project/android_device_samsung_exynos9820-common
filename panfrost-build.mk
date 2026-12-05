@@ -1,11 +1,13 @@
-# Shared product/board packaging switch. Keep the default Mali build unchanged.
-# Set true only for an experimental Mesa packaging build with the required
-# native tools and dependencies available. This does not activate Panfrost.
-EXYNOS9820_PACKAGE_PANFROST ?= false
-EXYNOS9820_ACTIVATE_PANFROST ?= false
+# GPU stack selection for the Panfrost branch. Panfrost is the only GPU
+# driver here: the kernel builds no Mali kbase driver and the Mali blobs are
+# not packaged. Mesa comes as prebuilts from
+# vendor/samsung/exynos9820-common/panfrost-mesa.
+EXYNOS9820_PACKAGE_PANFROST ?= true
+EXYNOS9820_ACTIVATE_PANFROST ?= true
 EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE ?= false
 EXYNOS9820_PACKAGE_PANFROST_RUSTICL ?= false
-EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS ?= false
+# Mesa's Android gralloc fallback imports linear buffers only.
+EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS ?= true
 
 ifneq ($(EXYNOS9820_PACKAGE_PANFROST),false)
 ifneq ($(EXYNOS9820_PACKAGE_PANFROST),true)
@@ -13,9 +15,11 @@ $(error EXYNOS9820_PACKAGE_PANFROST must be true or false)
 endif
 endif
 
-# Activation remains blocked until the kernel and vendor ABI gates pass.
-ifneq ($(EXYNOS9820_ACTIVATE_PANFROST),false)
-$(error Exynos9820 Panfrost activation requires the validated kernel and graphics stack)
+ifneq ($(EXYNOS9820_ACTIVATE_PANFROST),true)
+$(error EXYNOS9820_ACTIVATE_PANFROST must be true: there is no Mali stack on this branch)
+endif
+ifneq ($(EXYNOS9820_PACKAGE_PANFROST),true)
+$(error Panfrost activation requires Mesa packaging)
 endif
 
 ifneq ($(EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE),false)
@@ -27,7 +31,7 @@ $(error ToF bridge packaging requires Mesa packaging)
 endif
 endif
 
-# Independently compile the experimental gralloc policy; never enable by default.
+# Linear gralloc allocation for buffers Mesa imports.
 ifneq ($(EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS),false)
 ifneq ($(EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS),true)
 $(error EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS must be true or false)
