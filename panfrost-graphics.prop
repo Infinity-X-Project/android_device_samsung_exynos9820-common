@@ -3,9 +3,9 @@ ro.hardware.egl=mesa
 ro.hardware.vulkan=panfrost
 
 # PanVK only enumerates Bifrost (Mali-G76) when opted in, and then reports
-# Vulkan 1.0, so no Vulkan feature is advertised and HWUI and RenderEngine
+# Vulkan 1.0, so no Vulkan feature is advertised (TARGET_USES_VULKAN=false
+# keeps HWUI off Vulkan) and HWUI and RenderEngine
 # use Skia GL. For Vulkan experiments only:
 #   setprop debug.mesa.pan.i.want.a.broken.vulkan.driver 1
-ro.hwui.use_vulkan=false
 debug.hwui.renderer=skiagl
 debug.renderengine.backend=skiaglthreaded

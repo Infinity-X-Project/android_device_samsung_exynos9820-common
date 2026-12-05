@@ -105,7 +105,8 @@ TARGET_USERIMAGES_USE_F2FS := true
 
 ## Graphics
 BOARD_USES_DOZEMODE := true
-TARGET_USES_VULKAN := true
+# HWUI must not use PanVK (Vulkan 1.0, not enumerated on Bifrost by default).
+TARGET_USES_VULKAN := false
 
 # Panfrost GPU stack. external/mesa3d only generates Soong modules for the
 # emulator drivers, so Mesa Panfrost is cross-built with the NDK and shipped
