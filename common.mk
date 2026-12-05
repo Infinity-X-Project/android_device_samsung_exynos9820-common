@@ -224,7 +224,7 @@ PRODUCT_COPY_FILES += \
 
 # Memtrack
 PRODUCT_PACKAGES += \
-    android.hardware.memtrack-service.samsung-mali
+    android.hardware.memtrack-service.exynos
 
 # NFC
 PRODUCT_PACKAGES += \
