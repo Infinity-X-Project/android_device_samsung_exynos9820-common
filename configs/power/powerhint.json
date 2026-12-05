@@ -2,12 +2,12 @@
     "Nodes": [
         {
             "Name": "GPUMinFreq",
-            "Path": "/sys/kernel/gpu/gpu_min_clock",
+            "Path": "/sys/class/devfreq/18500000.gpu/min_freq",
             "Values": [
-                "572000",
-                "377000",
-                "260000",
-                "156000"
+                "572000000",
+                "377000000",
+                "260000000",
+                "156000000"
             ],
             "HoldFd": true,
             "ResetOnInit": true
