@@ -1,0 +1,4 @@
+# Panfrost devfreq node: /sys/devices/platform/18500000.gpu/devfreq.
+# Split from sysfs_gpu so apps can read the GPU frequency without seeing
+# the rest of the GPU nodes (memtrack lists per-process GPU memory).
+type sysfs_gpu_devfreq, sysfs_type, fs_type;

@@ -1,1 +1,5 @@
 allow hal_power_default sysfs_gpu:dir r_dir_perms;
+
+# GPU boosts write /sys/class/devfreq/18500000.gpu/min_freq.
+allow hal_power_default sysfs_gpu_devfreq:dir r_dir_perms;
+allow hal_power_default sysfs_gpu_devfreq:file rw_file_perms;
