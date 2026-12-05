@@ -20,7 +20,7 @@ on property:debug.recovery.sdcard=*
     write /config/usb_gadget/g1/functions/mass_storage.0/lun.0/forced_eject 1
     write /config/usb_gadget/g1/functions/mass_storage.0/lun.0/file /dev/block/${debug.recovery.sdcard}
 
-service vendor.sdcard_watch /system/bin/sh -c "s=x; while :; do n=none; for d in /sys/block/mmcblk*; do [ -e $$d ] && n=$${d##*/} && break; done; if [ $$n != $$s ]; then setprop debug.recovery.sdcard $$n; s=$$n; fi; sleep 1; done"
+service vendor.sdcard_watch /system/bin/sh -c "s=x; while :; do n=none; for d in /sys/block/mmcblk*; do [ -L $$d ] && n=$${d##*/} && break; done; if [ $$n != $$s ]; then setprop debug.recovery.sdcard $$n; s=$$n; fi; sleep 1; done"
     user shell
     group shell
     seclabel u:r:shell:s0
