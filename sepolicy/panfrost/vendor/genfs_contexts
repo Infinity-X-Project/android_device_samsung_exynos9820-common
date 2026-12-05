@@ -1,0 +1,2 @@
+# Panfrost DRM device: libdrm device enumeration reads uevent and drm/.
+genfscon sysfs /devices/platform/18500000.gpu                         u:object_r:sysfs_gpu:s0
