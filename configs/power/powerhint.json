@@ -91,7 +91,7 @@
             "PowerHint": "INTERACTION",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "377000"
+            "Value": "377000000"
         },
         {
             "PowerHint": "LAUNCH",
@@ -145,7 +145,7 @@
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "572000"
+            "Value": "572000000"
         }
     ],
     "AdpfConfig": [
