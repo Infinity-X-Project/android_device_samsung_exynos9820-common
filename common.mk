@@ -136,25 +136,12 @@ PRODUCT_PACKAGES += \
     libGLESv2_mesa \
     vulkan.panfrost
 endif
-# Keep all Rusticl SONAMEs out of the normal vendor library directory.
+# The Rusticl OpenCL runtime (vendor/samsung/exynos9820-common/panfrost-rusticl)
+# is installed only through the ToF bridge libGLES_mali, i.e. on the boards
+# whose vendor tree ships the ToF datapath blob. The link-check diagnostic
+# is opt-in.
 ifeq ($(EXYNOS9820_PACKAGE_PANFROST_RUSTICL),true)
-PRODUCT_PACKAGES += \
-    panfrost_rusticl_cxx \
-    panfrost_rusticl_llvm \
-    panfrost_rusticl_spirv \
-    panfrost_rusticl_clang \
-    panfrost_rusticl_drm \
-    panfrost_rusticl_loader \
-    panfrost_rusticl_provider \
-    panfrost_rusticl_linkcheck
-PRODUCT_COPY_FILES += \
-    $(COMMON_PATH)/panfrost-rusticl/rusticl.icd:$(TARGET_COPY_OUT_VENDOR)/etc/panfrost-rusticl/icd/rusticl.icd
-endif
-# Compile the distinct, unbound ToF ABI bridge only in explicit packaging
-# builds. It cannot replace the proprietary camera dependency by itself.
-ifeq ($(EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE),true)
-PRODUCT_SOONG_NAMESPACES += hardware/samsung_slsi-linaro/graphics
-PRODUCT_PACKAGES += libpanfrost_tof_opencl
+PRODUCT_PACKAGES += panfrost_rusticl_linkcheck
 endif
 # Device uses high-density artwork where available
 PRODUCT_AAPT_CONFIG := normal

@@ -1,3 +1,1 @@
 /vendor/bin/panfrost_rusticl_linkcheck    u:object_r:panfrost_rusticl_linkcheck_exec:s0
-/(vendor|system/vendor)/lib64/panfrost-rusticl(/.*)?    u:object_r:panfrost_rusticl_file:s0
-/(vendor|system/vendor)/etc/panfrost-rusticl(/.*)?    u:object_r:panfrost_rusticl_file:s0

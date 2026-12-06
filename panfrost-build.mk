@@ -4,7 +4,6 @@
 # vendor/samsung/exynos9820-common/panfrost-mesa.
 EXYNOS9820_PACKAGE_PANFROST ?= true
 EXYNOS9820_ACTIVATE_PANFROST ?= true
-EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE ?= false
 EXYNOS9820_PACKAGE_PANFROST_RUSTICL ?= false
 # Mesa's Android gralloc fallback imports linear buffers only.
 EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS ?= true
@@ -22,15 +21,6 @@ ifneq ($(EXYNOS9820_PACKAGE_PANFROST),true)
 $(error Panfrost activation requires Mesa packaging)
 endif
 
-ifneq ($(EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE),false)
-ifneq ($(EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE),true)
-$(error EXYNOS9820_PACKAGE_PANFROST_TOF_BRIDGE must be true or false)
-endif
-ifneq ($(EXYNOS9820_PACKAGE_PANFROST),true)
-$(error ToF bridge packaging requires Mesa packaging)
-endif
-endif
-
 # Linear gralloc allocation for buffers Mesa imports.
 ifneq ($(EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS),false)
 ifneq ($(EXYNOS9820_TEST_PANFROST_LINEAR_BUFFERS),true)
@@ -41,7 +31,8 @@ $(error Linear policy compilation requires Mesa packaging)
 endif
 endif
 
-# Explicit qualification packaging, not GPU selection.
+# Opt-in Rusticl link-check diagnostic (the runtime itself comes with the
+# ToF bridge on the boards that need it).
 ifneq ($(EXYNOS9820_PACKAGE_PANFROST_RUSTICL),false)
 ifneq ($(EXYNOS9820_PACKAGE_PANFROST_RUSTICL),true)
 $(error EXYNOS9820_PACKAGE_PANFROST_RUSTICL must be true or false)

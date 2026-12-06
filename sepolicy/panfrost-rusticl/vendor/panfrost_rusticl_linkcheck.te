@@ -1,7 +1,7 @@
 # Private unprivileged relocation probe; no device or camera access grants.
 type panfrost_rusticl_linkcheck, domain;
 type panfrost_rusticl_linkcheck_exec, exec_type, vendor_file_type, file_type;
-type panfrost_rusticl_file, vendor_file_type, file_type;
 init_daemon_domain(panfrost_rusticl_linkcheck)
-allow panfrost_rusticl_linkcheck panfrost_rusticl_file:dir { getattr search };
-allow panfrost_rusticl_linkcheck panfrost_rusticl_file:file { getattr open read map execute };
+# The runtime keeps the default vendor_file label: the camera HAL loads it.
+allow panfrost_rusticl_linkcheck vendor_file:dir { getattr search };
+allow panfrost_rusticl_linkcheck vendor_file:file { getattr open read map execute };
