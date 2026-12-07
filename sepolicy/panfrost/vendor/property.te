@@ -1,0 +1,4 @@
+# Mesa libraries run in framework, vendor and application processes.
+# Keep their readable configuration separate from vendor_default_prop.
+vendor_public_prop(vendor_mesa_prop)
+get_prop(domain, vendor_mesa_prop)

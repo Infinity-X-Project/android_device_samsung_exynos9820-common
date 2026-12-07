@@ -2072,6 +2072,22 @@ static void *mixer_update_loop(void *context)
     return NULL;
 }
 
+/* Stock beyond-madera routes the speaker amps through DAPM and has no
+ * ABOX Spk AmpL Power control. Other boards may expose this optional control;
+ * retain its handling without disabling dual-speaker routing on beyond.
+ */
+static void proxy_set_optional_spk_amp_power(struct audio_proxy *aproxy, bool state)
+{
+    struct mixer_ctl *ctrl;
+
+    pthread_rwlock_rdlock(&aproxy->mixer_update_lock);
+    ctrl = aproxy->mixer
+            ? mixer_get_ctl_by_name(aproxy->mixer, SPK_AMPL_POWER_NAME) : NULL;
+    if (ctrl && mixer_ctl_set_value(ctrl, 0, state) != 0)
+        ALOGE("proxy-%s: failed to set %s", __func__, SPK_AMPL_POWER_NAME);
+    pthread_rwlock_unlock(&aproxy->mixer_update_lock);
+}
+
 static void make_path(audio_usage ausage, device_type device, char *path_name)
 {
     memset(path_name, 0, MAX_PATH_NAME_LEN);
@@ -3483,9 +3499,9 @@ int proxy_open_playback_stream(void *proxy_stream, int32_t min_size_frames, void
 
     if(aproxy->support_dualspk) {
         if (aproxy->active_playback_device == DEVICE_EARPIECE)
-            proxy_set_mixer_value_int(aproxy, SPK_AMPL_POWER_NAME, true);
+            proxy_set_optional_spk_amp_power(aproxy, true);
         else
-            proxy_set_mixer_value_int(aproxy, SPK_AMPL_POWER_NAME, aproxy->spk_ampL_powerOn);
+            proxy_set_optional_spk_amp_power(aproxy, aproxy->spk_ampL_powerOn);
     }
 
     apstream->need_update_pcm_config = false;
@@ -5916,7 +5932,7 @@ void proxy_set_spk_ampL_power(void* proxy, bool state)
     aproxy->spk_ampL_powerOn = state;
 
     if(aproxy->support_dualspk)
-        proxy_set_mixer_value_int(aproxy, SPK_AMPL_POWER_NAME, aproxy->spk_ampL_powerOn);
+        proxy_set_optional_spk_amp_power(aproxy, aproxy->spk_ampL_powerOn);
 }
 
 bool proxy_get_spk_ampL_power(void* proxy)
