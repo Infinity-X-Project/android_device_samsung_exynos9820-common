@@ -61,6 +61,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider-service.samsung
 
+PRODUCT_PACKAGES_DEBUG += \
+    samsung_camera_hal_probe
+
 # CarrierSettings
 PRODUCT_PACKAGES += \
     CarrierSettingsResCommon
@@ -348,3 +351,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
+
+# Stock logical modes use a second provider to preserve public lens enumeration.
+ifeq ($(TARGET_ENABLE_SAMSUNG_STOCK_CAMERA_MODES),true)
+PRODUCT_PACKAGES += android.hardware.camera.provider-service.samsung-stock
+endif

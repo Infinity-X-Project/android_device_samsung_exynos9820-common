@@ -1,0 +1,68 @@
+Samsung camera support
+======================
+
+The implementation is hardware/samsung/aidl/camera. Each device tree supplies its own camera profile; this common tree validates
+and translates the selected profile into provider configuration. It does not use the N23 camera stack.
+
+Public Camera2 support
+---------------------
+The default public auxiliary camera configuration is preserved:
+
+  beyond0lte: no additional IDs
+  beyond1lte, beyond2lte, beyondx, d1, d1x, d2s, d2x: ID 52 (telephoto)
+  f62: ID 52 (depth), ID 54 (macro)
+
+Each device owns camera/BoardConfigCamera.mk and camera/profile.json. The
+BoardConfig profile is included before the common BoardConfig. device.mk
+installs the firmware inventory at /vendor/etc/camera/samsung/profile.json.
+The JSON records original firmware IDs, mode declarations and node versions;
+it is an inventory, not an instruction to enable untested processing modes.
+The app does not yet load this inventory automatically.
+
+These are in addition to the base IDs returned by the active vendor module.
+An ID has device-specific meaning; it must not be assigned a universal lens type.
+Unsupported optional IDs are skipped without disabling the base cameras.
+
+Optional stock modes
+--------------------
+Stock vendor HAL tables contain modes not normally registered by the AOSP
+provider. IDs 20/21/22/23 are candidate stock modes; F62 has no entry for 21.
+Factory and calibration aliases are deliberately excluded.
+
+To test a single mode, define these before inheriting the common BoardConfig,
+or supply them on the build command line:
+
+  TARGET_ENABLE_SAMSUNG_STOCK_CAMERA_MODES := true
+  TARGET_SAMSUNG_STOCK_CAMERA_MODE_IDS := 20
+
+Both settings are required; enabling the flag without an explicit ID list is a
+build error. These modes default to disabled. A metadata query is insufficient to prove
+that streaming, capture, HDR, stabilization or multi-camera processing works.
+
+The HAL reports successfully initialized stock-only modes with the Android
+SYSTEM_CAMERA capability. Ordinary third-party camera apps retain the existing
+public lenses and standard Camera2 behavior. A compatible system camera app
+needs the platform's SYSTEM_CAMERA permission to see the stock-only modes.
+The HAL does not identify callers by package name or bypass CameraService.
+
+Stock-mode capture requests and vendor tags still pass to the existing vendor
+implementation. This configuration does not implement Samsung's proprietary
+image processing algorithms or finish the SamsungCamera application port.
+
+Validation before enabling a mode in a release
+---------------------------------------------
+The debug-only samsung_camera_hal_probe can query the active vendor module
+without replacing the provider or opening camera devices. With cameras idle,
+run it from an appropriately privileged development shell, for example:
+
+  /vendor/bin/samsung_camera_hal_probe 20 21 22 23 52
+
+It prints each get_camera_info result, facing, orientation, HAL version and
+whether metadata exists. On F62, use 20 22 23 52 54. A successful query is only
+the first check, not permission to enable a mode by default.
+
+Verify metadata and preview/JPEG/video on each enabled stock mode. Compare the
+public camera ID list before and after, and verify each public lens with a
+standard Camera2 app. Check torch, camera switching, app handoff and a missing
+optional camera. SamsungCamera 17.5 needs separate app/framework compatibility
+work; minimum Android version alone does not establish compatibility.
