@@ -1,3 +1,4 @@
+# GPU frequency policy is separate from per-process GPU memory accounting.
 allow hal_power_default sysfs_gpu:dir r_dir_perms;
 
 # GPU boosts write /sys/class/devfreq/18500000.gpu/min_freq.

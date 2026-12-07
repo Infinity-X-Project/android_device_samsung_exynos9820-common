@@ -185,7 +185,7 @@ include device/samsung_slsi/sepolicy/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 # The shared Samsung policy already labels /dev/dri as gpu_device.
-# Add only the Mesa-specific library contexts for packaging builds.
+# Add the Mesa-specific library contexts when Mesa is packaged.
 ifeq ($(EXYNOS9820_PACKAGE_PANFROST),true)
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/panfrost/vendor
 endif

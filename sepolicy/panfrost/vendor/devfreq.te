@@ -1,5 +1,5 @@
-# /sys/class/devfreq is labelled sysfs_devfreq_dir instead of the generic
-# sysfs label. Every domain could walk it before; keep that working.
+# Preserve directory traversal after relabelling /sys/class/devfreq from
+# generic sysfs to sysfs_devfreq_dir.
 allow { domain -isolated_app_all } sysfs_devfreq_dir:dir r_dir_perms;
 allow { domain -isolated_app_all } sysfs_devfreq_dir:lnk_file r_file_perms;
 
