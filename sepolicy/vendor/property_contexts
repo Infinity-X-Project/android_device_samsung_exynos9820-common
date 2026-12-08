@@ -12,3 +12,5 @@ vendor.wlan.                   u:object_r:vendor_wlan_prop:s0
 
 # Samsung shipping-mode flag consumed by vendor components.
 ro.product_ship                           u:object_r:vendor_product_ship_prop:s0 exact bool
+
+ro.hardware.chipname    u:object_r:vendor_chipname_prop:s0 exact string
