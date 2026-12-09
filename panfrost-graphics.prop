@@ -2,10 +2,9 @@
 ro.hardware.egl=mesa
 ro.hardware.vulkan=panfrost
 
-# PanVK only enumerates Bifrost (Mali-G76) when opted in, and then reports
-# Vulkan 1.0, so no Vulkan feature is advertised (TARGET_USES_VULKAN=false
-# keeps HWUI off Vulkan) and HWUI and RenderEngine
-# use Skia GL. For Vulkan experiments only:
-#   setprop debug.mesa.pan.i.want.a.broken.vulkan.driver 1
+# Enable experimental PanVK device enumeration on Bifrost (Mali-G76).
+# Mesa reads this public vendor property as the Android opt-in.
+# Keep HWUI and RenderEngine on Skia GL while Vulkan rendering is validated.
+vendor.mesa.pan.i.want.a.broken.vulkan.driver=1
 debug.hwui.renderer=skiagl
 debug.renderengine.backend=skiaglthreaded

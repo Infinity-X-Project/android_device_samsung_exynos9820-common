@@ -105,7 +105,7 @@ TARGET_USERIMAGES_USE_F2FS := true
 
 ## Graphics
 BOARD_USES_DOZEMODE := true
-# HWUI must not use PanVK (Vulkan 1.0, not enumerated on Bifrost by default).
+# Keep framework rendering on OpenGL while experimental PanVK is validated.
 TARGET_USES_VULKAN := false
 
 # Panfrost GPU stack. external/mesa3d only generates Soong modules for the
