@@ -37,9 +37,6 @@ ro.vendor.eden.npu.version.path=/sys/devices/platform/npu@17800000/version
 ## FRP
 ro.frp.pst=/dev/block/persistent
 
-## FUSE
-persist.sys.fuse.passthrough.enable=true
-
 ## Graphics
 debug.sf.auto_latch_unsignaled=0
 debug.sf.disable_client_composition_cache=1

@@ -353,3 +353,7 @@ endif
 # Init
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/init.device.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.device.rc
+
+# System-owned FUSE configuration must be loaded by init, not vendor_init.
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.sys.fuse.passthrough.enable=true
