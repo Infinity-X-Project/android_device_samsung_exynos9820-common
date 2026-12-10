@@ -1,0 +1,2 @@
+# Vulkan capability queries load Mesa and initialize the graphics mapper.
+hal_client_domain(gpuservice, hal_graphics_allocator)

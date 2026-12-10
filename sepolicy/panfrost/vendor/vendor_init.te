@@ -1,0 +1,2 @@
+# Load Mesa vendor configuration from the vendor property files at boot.
+set_prop(vendor_init, vendor_mesa_prop)
