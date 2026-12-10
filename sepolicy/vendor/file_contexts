@@ -90,3 +90,5 @@
 
 # microSD card, opened by the recovery USB mass storage function
 /dev/block/mmcblk[0-9]+(p[0-9]+)?    u:object_r:sdcard_block_device:s0
+
+/dev/dma_heap/crypto(-uncached)?              u:object_r:dmabuf_crypto_heap_device:s0

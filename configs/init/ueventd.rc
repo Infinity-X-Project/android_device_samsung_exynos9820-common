@@ -268,3 +268,7 @@
 /dev/bbd_patch            0660   system     system
 /dev/bbd_urgent_patch     0660   system     system
 /dev/ttyBCM*              0660   system     system
+
+# Samsung OEMCrypto shared-memory allocations
+/dev/dma_heap/crypto           0440   root       mediadrm
+/dev/dma_heap/crypto-uncached  0440   root       mediadrm
