@@ -136,10 +136,22 @@ held for the whole run; janky frames / 99th percentile):
 The task profiles in task_profiles.json are the ones the power HAL applies. SCHED_QOS_SENSITIVE_EXTREME
 is applied to the threads of the SystemUI, HWUI and SurfaceFlinger hint sessions. Those processes run in
 the foreground cpu cgroup, which has no floor and no latency flag, so the top-app floors never reached
-them. It is an alias of AOSP's MaxPerformance profile, which joins the top-app cpu cgroup. PreferIdleSet,
-SCHED_QOS_SENSITIVE_STANDARD and SCHED_QOS_NONE are Pixel scheduler tags with no counterpart here and stay empty
-(apps in the foreground are already in top-app; the profile cannot know a thread's earlier cgroup). The
-per-thread clamps of a hint session are set by the HAL itself with sched_setattr.
+them. It is an alias of AOSP's MaxPerformance profile, which joins the top-app cpu cgroup. SCHED_QOS_SENSITIVE_STANDARD also aliases MaxPerformance: the HAL uses this fallback for sessions
+whose process or session tag does not select the extreme profile. For example, SystemUI's SYSUI-tagged
+`wmshell.main` session can take the standard path without a SYSTEM_UI process tag. Leaving the profile
+empty prevents those session threads from receiving the top-app latency-sensitive placement policy.
+Both aliases join only the CPU controller; cpusets and scheduling priorities remain framework-owned.
+The existing 5% idle floor and 40%/60% interaction/launch floors are unchanged.
+
+PreferIdleSet and SCHED_QOS_NONE remain empty: there is no Pixel scheduler-tag interface here, and the
+profile cannot recover a thread's previous CPU cgroup when a session ends. Android process-state changes
+remain responsible for moving app threads between CPU groups. Per-thread clamps of a hint session are
+set by the HAL itself with sched_setattr.
+
+Validation on beyond2lte: moving only `wmshell.main` to top-app confirmed that it receives the configured
+group clamp. Four short alternating shade/recents runs did not establish a frame-time improvement; this
+mapping must not be described as a measured FPS gain.
 
 Not measured: the effect of the real-time default (sched_util_clamp_min_rt_default is 0 in
 init.exynos9820.rc) on audio threads, and the power cost of any value above.
+

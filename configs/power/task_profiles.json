@@ -115,13 +115,15 @@
     {
       "Name": "SCHED_QOS_NONE",
       "Actions": []
-    },
-    {
-      "Name": "SCHED_QOS_SENSITIVE_STANDARD",
-      "Actions": []
     }
   ],
   "AggregateProfiles": [
+    {
+      "Name": "SCHED_QOS_SENSITIVE_STANDARD",
+      "Profiles": [
+        "MaxPerformance"
+      ]
+    },
     {
       "Name": "SCHED_QOS_SENSITIVE_EXTREME",
       "Profiles": [
