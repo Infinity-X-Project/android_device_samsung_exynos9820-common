@@ -186,26 +186,32 @@
     "CoolingDevices": [
         {
             "Name": "thermal-cpufreq-0",
-            "Type": "CPU"
+            "Type": "CPU",
+            "ReadOnly": true
         },
         {
             "Name": "thermal-cpufreq-1",
-            "Type": "CPU"
+            "Type": "CPU",
+            "ReadOnly": true
         },
         {
             "Name": "thermal-cpufreq-2",
-            "Type": "CPU"
+            "Type": "CPU",
+            "ReadOnly": true
         },
         {
             "Name": "thermal-gpufreq-0",
-            "Type": "GPU"
+            "Type": "GPU",
+            "ReadOnly": true
         },
         {
             "Name": "thermal-isp-0",
-            "Type": "COMPONENT"
+            "Type": "COMPONENT",
+            "ReadOnly": true
         }
     ],
     "LogInfo": {
         "LogIntervalMs": 300000
-    }
+    },
+    "Comment": "CPU, GPU and ISP cooling is controlled by kernel governors. ReadOnly devices expose current states without HAL votes; keep thermal.genl disabled to preserve kernel trip points."
 }
