@@ -357,3 +357,8 @@ PRODUCT_COPY_FILES += \
 # System-owned FUSE configuration must be loaded by init, not vendor_init.
 PRODUCT_SYSTEM_PROPERTIES += \
     persist.sys.fuse.passthrough.enable=true
+
+# React earlier to file-cache thrashing under memory pressure. Keep the
+# platform's critical-thrashing threshold and perceptible-app protections.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.lmk.thrashing_limit=75

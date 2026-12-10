@@ -155,3 +155,19 @@ mapping must not be described as a measured FPS gain.
 Not measured: the effect of the real-time default (sched_util_clamp_min_rt_default is 0 in
 init.exynos9820.rc) on audio threads, and the power cost of any value above.
 
+
+## Memory pressure and ZRAM latency
+
+`common.mk` sets `ro.lmk.thrashing_limit=75`, compared with the high-performance AOSP default of 100.
+This lets LMKD react earlier to repeated file-cache refaults when memory watermarks are low or direct
+reclaim is occurring. The existing critical-thrashing threshold (300), PSI thresholds, kill cooldown,
+and perceptible-app protections remain unchanged. This prioritizes responsiveness under pressure at
+the possible cost of earlier background-app kills. The value is an initial tuning choice, not a
+demonstrated performance improvement; validate with memory PSI, refault counts, LMKD kill reasons and
+app reloads during sustained multitasking. DeviceConfig LMKD experiment properties override this
+build-time default and must be checked when comparing builds.
+
+Keep LZ4 ZRAM and the existing `page-cluster` setting. The 7.3 kernel uses synchronous ZRAM swap-in,
+which bypasses readahead in `mm/memory.c`. Sixteen 64 MiB page-out/fault-in trials (random and sequential,
+alternating page-cluster 3 and 0) showed no benefit from forcing 0. Do not claim a ZRAM fault-latency
+improvement from that setting. No compressor, ZRAM size, MGLRU TTL or swappiness change is included.
