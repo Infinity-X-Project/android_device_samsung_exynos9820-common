@@ -6,11 +6,12 @@ kernel submodules, but each kernel image contains only one implementation.
 For a ROM build, export the selection before lunch and build:
 
 ```sh
-export EXYNOS9820_ROOT_IMPLEMENTATION=next
+export KSU_NEXT=y
 # Run the usual lunch and build commands for your device.
 ```
 
-Use `kazesu` or unset the variable to use the default. The common BoardConfig
+Use `KSU_NEXT=n` or unset the variable to use KazeSU. You can also set
+`KSU_NEXT := y` in BoardConfig instead of exporting it. The common BoardConfig
 appends the matching `.config` through `TARGET_KERNEL_CONFIG_EXT`, independently
 of each device's base defconfig. Both RR and Infinity kernel build rules merge
 external `.config` files after the base configuration. Invalid selections fail
