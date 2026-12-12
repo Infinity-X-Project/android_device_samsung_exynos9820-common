@@ -3,4 +3,4 @@ type jsqz_device, dev_type;
 type m2m1shot_device, dev_type;
 type secmem_device, dev_type;
 type vts_fio_device, dev_type;
-type dmabuf_crypto_heap_device, dev_type;
+type dmabuf_crypto_heap_device, dev_type, dmabuf_heap_device_type;
