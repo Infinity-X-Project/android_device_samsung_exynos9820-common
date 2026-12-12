@@ -118,6 +118,17 @@ BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_SOURCE := kernel/samsung/exynos9820
 
+# The device BoardConfig assigns its base defconfig after including this file.
+# Use external fragments so that assignment cannot discard the root selection.
+EXYNOS9820_ROOT_IMPLEMENTATION ?= kazesu
+ifeq ($(EXYNOS9820_ROOT_IMPLEMENTATION),kazesu)
+TARGET_KERNEL_CONFIG_EXT += $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/exynos9820-kazesu.config
+else ifeq ($(EXYNOS9820_ROOT_IMPLEMENTATION),next)
+TARGET_KERNEL_CONFIG_EXT += $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/exynos9820-ksu-next.config
+else
+$(error EXYNOS9820_ROOT_IMPLEMENTATION must be kazesu or next)
+endif
+
 TARGET_KERNEL_CLANG_VERSION := r563880c
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/host/linux-x86/clang-$(TARGET_KERNEL_CLANG_VERSION)
 
