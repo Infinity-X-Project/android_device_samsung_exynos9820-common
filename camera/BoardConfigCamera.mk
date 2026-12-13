@@ -18,7 +18,7 @@ ifeq ($(TARGET_USES_LINARO_CAMERA),true)
 # Slots (HAL name -> kernel sensor id/flite node):
 #   back      -> rear   (id 0, SS0)    front   -> front (id 1, SS1)
 #   back_1    -> rear2  (id 2, SS2)    back_2  -> rear3 (id 4, SS4)
-#   front_1   -> front2 (id 3, SS3)
+#   front_1   -> front2 (id 3, SS3)    back_4  -> ToF  (id 3, SS3)
 $(call soong_config_set,exynos_camera,target_soc_base,exynos9820)
 $(call soong_config_set_bool,exynos_camera,use_camera_exynos9820_meta,true)
 $(call soong_config_set,exynos_camera,back_camera_sensor,SENSOR_NAME_SAK2L4)
@@ -41,13 +41,20 @@ endif
 ifneq ($(filter beyond1lte beyond2lte,$(TARGET_DEVICE)),)
 $(call soong_config_set,exynos_camera,back_1_camera_sensor,SENSOR_NAME_S5K3M3)
 endif
-ifneq ($(filter d1 d1x,$(TARGET_DEVICE)),)
+ifneq ($(filter d1 d1x d2s,$(TARGET_DEVICE)),)
 $(call soong_config_set,exynos_camera,back_1_camera_sensor,SENSOR_NAME_S5K3M5)
 endif
 
 # Secondary front camera: the 4HA of the beyond2lte (kernel id 3, SS3)
 ifeq ($(TARGET_DEVICE),beyond2lte)
 $(call soong_config_set,exynos_camera,front_1_camera_sensor,SENSOR_NAME_S5K4HA)
+endif
+
+# Time-of-flight camera of the Note10+: the IMX516 on kernel id 3 (SS3). The
+# kernel also describes an IMX316 for it; the HAL's ToF code expects the IMX516
+# on this device and the IMX316 on the S10 5G.
+ifeq ($(TARGET_DEVICE),d2s)
+$(call soong_config_set,exynos_camera,back_4_camera_sensor,SENSOR_NAME_IMX516)
 endif
 
 # The Linaro HAL numbers its cameras itself, so the provider needs none of the
