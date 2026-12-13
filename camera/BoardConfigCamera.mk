@@ -42,7 +42,7 @@ endif
 ifneq ($(filter beyond1lte beyond2lte beyondx,$(TARGET_DEVICE)),)
 $(call soong_config_set,exynos_camera,back_1_camera_sensor,SENSOR_NAME_S5K3M3)
 endif
-ifneq ($(filter d1 d1x d2s,$(TARGET_DEVICE)),)
+ifneq ($(filter d1 d1x d2s d2x,$(TARGET_DEVICE)),)
 $(call soong_config_set,exynos_camera,back_1_camera_sensor,SENSOR_NAME_S5K3M5)
 endif
 
@@ -55,7 +55,7 @@ endif
 # kernel also describes an IMX316 for it; the HAL's ToF code expects the IMX516
 # on that device and the IMX316 on the S10 5G, which has one on the back (id 3,
 # SS3) and one on the front (id 5, SS5).
-ifeq ($(TARGET_DEVICE),d2s)
+ifneq ($(filter d2s d2x,$(TARGET_DEVICE)),)
 $(call soong_config_set,exynos_camera,back_4_camera_sensor,SENSOR_NAME_IMX516)
 endif
 ifeq ($(TARGET_DEVICE),beyondx)
