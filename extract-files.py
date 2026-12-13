@@ -81,7 +81,29 @@ lib_fixups: lib_fixups_user_type = {
 } # fmt: skip
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/bin/hw/rild': ldapr_to_ldar(),
+    # Samsung RIL stack (a55). The A55 blobs are tuned for Cortex-A55 and use
+    # LDAPR, which the Exynos M4 cores lack, so those blobs need the LDAR fixup.
+    (
+        'vendor/bin/hw/rild',
+        'vendor/lib64/libril_sem.so',
+        'vendor/lib64/libsec-ril.so',
+        'vendor/lib64/libsemnativecarrierfeature.so',
+        'vendor/lib64/vendor.samsung.hardware.radio.bridge-V1-ndk.so',
+        'vendor/lib64/vendor.samsung.hardware.radio.channel-V1-ndk.so',
+        'vendor/lib64/vendor.samsung.hardware.radio.data-V1-ndk.so',
+        'vendor/lib64/vendor.samsung.hardware.radio.messaging-V1-ndk.so',
+        'vendor/lib64/vendor.samsung.hardware.radio.network-V1-ndk.so',
+        'vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so',
+    ): ldapr_to_ldar(),
+    # exynos9820 specifics: rild needs SYS_ADMIN and has to bring the cbd
+    # daemons back when it restarts. Stay a plain service (no apex update).
+    'vendor/etc/init/vendor.samsung.rild.rc': blob_fixup()
+        .regex_replace(r'NET_RAW CHOWN SYS_TIME', 'NET_RAW SYS_ADMIN CHOWN SYS_TIME')
+        .regex_replace(
+            r'(    onrestart restart DIAG-daemon\n)',
+            r'\1    onrestart restart cpboot-daemon\n    onrestart restart cpboot-daemon5g\n',
+        )
+        .regex_replace(r'\n    updatable', ''),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace('/data/nfc', '/data/vendor/nfc'),
     'vendor/lib64/libssl-tm.so': blob_fixup()
