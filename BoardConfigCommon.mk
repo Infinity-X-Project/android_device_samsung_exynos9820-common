@@ -54,18 +54,7 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
 
 ## Camera
 $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
-ifneq ($(TARGET_DEVICE),beyond0lte)
-SOONG_CONFIG_NAMESPACES += samsungCameraVars
-SOONG_CONFIG_samsungCameraVars += extra_ids
-ifeq ($(TARGET_DEVICE),f62)
-# ID=52 is depth camera
-# ID=54 is macro
-SOONG_CONFIG_samsungCameraVars_extra_ids := 52,54
-else
-# ID=52 is telephoto
-SOONG_CONFIG_samsungCameraVars_extra_ids := 52
-endif
-endif
+include $(COMMON_PATH)/camera/BoardConfigCamera.mk
 
 ## DTBO
 BOARD_KERNEL_SEPARATED_DTBO := true

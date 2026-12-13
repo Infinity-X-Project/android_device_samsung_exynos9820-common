@@ -1,0 +1,2 @@
+## Camera: load the open Linaro HAL instead of Samsung's camera.exynos9820
+ro.hardware.camera=linaro
