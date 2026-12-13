@@ -69,33 +69,34 @@ system/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
 ## RIL
 vendor/bin/cass
 vendor/etc/init/cass.rc
-vendor/etc/init/init.vendor.rilcommon.rc
 vendor/etc/plmn_delta.bin
 vendor/etc/plmn_delta_attaio.bin
 vendor/etc/plmn_delta_usagsm.bin
 vendor/lib64/libengmode_client.so
 vendor/lib64/libfloatingfeature.so
 
-## RIL - from a14 - A145FXXSEDZF3
-vendor/bin/hw/rild|99eab2da5c1478954f6aa5dd09ce510067ff939a
-vendor/etc/init/vendor.samsung.rilchip.slsi.rc|9ab6b924d2f5ae56a408a55d67c142e7082a00e0
-vendor/etc/init/vendor.samsung.rild.rc|a4cc7e6d99aa026b4dc438d73b260d4143ae26b6
+## RIL - from a55 - A556EXXSJEZK2
+vendor/bin/hw/rild|c2973fc862c00b5a13802ddb168416c0fe3d9ad8
+vendor/etc/init/init.vendor.rilcommon.rc|93a744bda8a610e5ba53b0d5d587a1a071dd9722
+vendor/etc/init/vendor.samsung.rild.rc|b128f6e8de3f805633bf358ad3106563ea9b4679
+vendor/etc/init/vendor.samsung.rilchip.slsi.rc|da39a3ee5e6b4b0d3255bfef95601890afd80709
 vendor/etc/vintf/manifest/vendor.samsung.hardware.radio.exclude.slsi.xml|c3f8ea3f6228f2d572081b0c0ae29a251de4350b
-vendor/etc/vintf/manifest/vendor.samsung.hardware.radio_manifest_2_202404.xml|8c05490ce7c580cf6b69d0d348f0d71e20b73e75
-vendor/etc/vintf/manifest/vendor.samsung.hardware.sehradio_manifest_2_202404.xml|44aa84244783f7f961182a07cc7d6174756ce91e
-vendor/lib/libsemnativecarrierfeature.so|516418a7b6ff5f9df6c279940a0da51cbb143365
-vendor/lib64/libVendorSemDataProps.so|baf149dc44f26dd9013dcb2115c0b8f1ecc0fe5a
-vendor/lib64/libVendorSemTelephonyProps.so|1eea2a9e7f09457a7f45e0018ba9fcda77fc2814
-vendor/lib64/libril_sem.so|fe3a91bd56aa5e9650e309c08642c2f98fc598a9
-vendor/lib64/libsec-ril.so|f8b6aa14bc87212eb7ba7b73bef720c7d72b0dca
-vendor/lib64/libsecril-client.so|8d76fdaadbfbb91afcfa89ba7cba1b625fe633c9
-vendor/lib64/libsemnativecarrierfeature.so|2f4c67c435fd08dcc09e8d15ef58b1b97be42fc4
-vendor/lib64/vendor.samsung.hardware.radio-V1-ndk.so|327b343a5ebe8bc5a1f5a39f284bd892431377d8
-vendor/lib64/vendor.samsung.hardware.radio.bridge-V1-ndk.so|373f9f65c566164fa68281d2d8d2047577be4af4
-vendor/lib64/vendor.samsung.hardware.radio.channel-V1-ndk.so|04af3c734d39119cc29d9d1e41defc881309ffd6
-vendor/lib64/vendor.samsung.hardware.radio.data-V1-ndk.so|afa834e6be800e07216d03c85c2c6dd835911b98
-vendor/lib64/vendor.samsung.hardware.radio.messaging-V1-ndk.so|1e93152bbee707f686212b1ce78d90ae9bb7f322
-vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so|1cc1277f81c5945d63663a353142dd813af26c9a
+vendor/etc/vintf/manifest/vendor.samsung.hardware.radio_manifest_2_34.xml|8a78a095378827de038b13e0470f6b43d60cf71a
+vendor/etc/vintf/manifest/vendor.samsung.hardware.sehradio_manifest_2_34.xml|ebbe359a9b2d78cb88debe79d9183c039afb7c01
+vendor/lib64/libVendorSemDataProps.so|68dae919cb8e4a36246fe6c3548fe7faf398bfcb
+vendor/lib64/libVendorSemTelephonyProps.so|7909b36a4887f710b5c9f51a44f2348393056cf8
+vendor/lib64/libril_sem.so|c41579f5bc70537a19e1b41bf9b7dd92c3da6a48
+vendor/lib64/libsec-ril.so|e438b63e26e0f2765ce08687604ab411203ac3b4
+vendor/lib64/libsecril-client.so|08be69e0a57e034f6b0b653aaff201509d7dfc5b
+vendor/lib64/libsecril_wrapper.so|70d51838eb44fc32ecb408804bcd89ccdd5bc333
+vendor/lib64/libsemnativecarrierfeature.so|d78c2d7950e8bb5e156df40c71d5e974d2d09c45
+vendor/lib64/vendor.samsung.hardware.radio-V1-ndk.so|05642682fee7b774b674bee8d5389e42919e2691
+vendor/lib64/vendor.samsung.hardware.radio.bridge-V1-ndk.so|7cea75e71274826e54c9ca5a3664e93d9ce42900
+vendor/lib64/vendor.samsung.hardware.radio.channel-V1-ndk.so|0c8caafffe1de898809ff33e5c3ef84a9149588d
+vendor/lib64/vendor.samsung.hardware.radio.data-V1-ndk.so|de741fe8c442fbf555020cbf01c5cdff2d93c58f
+vendor/lib64/vendor.samsung.hardware.radio.messaging-V1-ndk.so|61be89770705f67878c12eed91fb9b72d1894a98
+vendor/lib64/vendor.samsung.hardware.radio.network-V1-ndk.so|335f9b6e6d49cbc9576e455d9d2a4b6fba189397
+vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so|a2f0be5b802aa317d05f388b44a8b1917b02cfd7
 
 ## SECNATIVE
 vendor/lib/libsecnativefeature.so
