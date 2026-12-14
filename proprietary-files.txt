@@ -98,6 +98,9 @@ vendor/lib64/vendor.samsung.hardware.radio.messaging-V1-ndk.so|61be89770705f6787
 vendor/lib64/vendor.samsung.hardware.radio.network-V1-ndk.so|335f9b6e6d49cbc9576e455d9d2a4b6fba189397
 vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so|a2f0be5b802aa317d05f388b44a8b1917b02cfd7
 
+## RIL - from d2s - N975FXXU9HXJ1
+vendor/lib/libsecril-client.so|57b6015cb5c76ae4d90e55c2ac52125d090d8936
+
 ## SECNATIVE
 vendor/lib/libsecnativefeature.so
 vendor/lib64/libsecnativefeature.so
