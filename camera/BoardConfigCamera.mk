@@ -9,8 +9,10 @@
 #
 # Kernel/HAL ABI: the HAL's camera2_shot_ext layout (core/src/9xxx/
 # fimc-is-metadata_exynos9820.h) is asserted against the kernel's
-# fimc-is-metadata.h at compile time. The F62 has a different kernel layout and
-# is not supported by this HAL yet.
+# fimc-is-metadata.h at compile time. The F62 has a different kernel layout
+# (+24 bytes, a stripe field, renumbered enums) that the HAL selects with
+# use_camera_exynos9820_f62_meta; its struct sizes and enum values were checked
+# against the kernel's fimc-is2-f62 header.
 #
 
 ifeq ($(TARGET_USES_LINARO_CAMERA),true)
@@ -51,6 +53,19 @@ ifeq ($(TARGET_DEVICE),beyond2lte)
 $(call soong_config_set,exynos_camera,front_1_camera_sensor,SENSOR_NAME_S5K4HA)
 endif
 
+# The F62 (Exynos 9825, M62 board) has its own kernel metadata layout and sensors:
+# rear IMX682 (id 0, SS0), front IMX616 (id 1, SS1), depth GC5035 (id 2, SS2),
+# ultra wide S5K3L6 (id 3, SS3) and macro GC5035 (id 4, SS4). It has no telephoto,
+# so the Note10 defaults above are replaced for the rear and front cameras too.
+ifeq ($(TARGET_DEVICE),f62)
+$(call soong_config_set_bool,exynos_camera,use_camera_exynos9820_f62_meta,true)
+$(call soong_config_set,exynos_camera,back_camera_sensor,SENSOR_NAME_IMX682)
+$(call soong_config_set,exynos_camera,front_camera_sensor,SENSOR_NAME_IMX616)
+$(call soong_config_set,exynos_camera,back_1_camera_sensor,SENSOR_NAME_GC5035)
+$(call soong_config_set,exynos_camera,back_2_camera_sensor,SENSOR_NAME_S5K3L6)
+$(call soong_config_set,exynos_camera,back_3_camera_sensor,SENSOR_NAME_GC5035)
+endif
+
 # Time-of-flight cameras. The Note10+ has the IMX516 on kernel id 3 (SS3). The
 # kernel also describes an IMX316 for it; the HAL's ToF code expects the IMX516
 # on that device and the IMX316 on the S10 5G, which has one on the back (id 3,
@@ -75,13 +90,7 @@ else
 # Samsung's closed HAL
 SOONG_CONFIG_NAMESPACES += samsungCameraVars
 SOONG_CONFIG_samsungCameraVars += extra_ids
-ifeq ($(TARGET_DEVICE),f62)
-# ID=52 is depth camera
-# ID=54 is macro
-SOONG_CONFIG_samsungCameraVars_extra_ids := 52,54
-else
 # ID=52 is telephoto
 SOONG_CONFIG_samsungCameraVars_extra_ids := 52
-endif
 
 endif
