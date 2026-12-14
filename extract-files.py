@@ -72,6 +72,83 @@ def ldapr_to_ldar() -> blob_fixup:
     return blob_fixup().call(ldapr_to_ldar_impl, need_tmp_dir=False)
 
 
+# The A55 libsec-ril no longer parses the two notifications the Exynos 9820
+# modem firmware (G97xFXXU*, N97xFXXU*) still uses to report the ICCID: the
+# ICCID notification (SIM IPC sub-command 0x0c) and the SIM info (0x13). It
+# expects the ICCID inside the newer slot status message (0x17) that this
+# firmware never sends, so CardStatus.iccid stays empty, GET_SLOT_STATUS fails
+# and telephony never activates the subscription (no SIM, no signal, no data).
+#
+# The patch restores what the A14 libsec-ril did, using the A55's own routines:
+#   - IpcProtocol41Sim::GetRxData is hooked to turn 0x0c / 0x13 into a SimICCID
+#     object and publish it on the unused registrant 0xc8
+#   - SimManager::Initialize also registers SimManager for 0xc8 (event 0x154)
+#   - SimManager::HandleEvent hooks event 0x154 into SimManager::OnSimICCID,
+#     which the A55 still has but never calls
+# The new code lives in the zero padding behind .text, which is still part of
+# the executable mapping. See blob-patches/libsec-ril-iccid.S for the source.
+# (file offset == virtual address, expected bytes, replacement bytes)
+SEC_RIL_ICCID_PATCH = (
+    (
+        0x3f9e80,
+        '410100b4',
+        (
+            '90ef0414'
+        ),
+    ),
+    (
+        0x334cd0,
+        'fd7bbea9',
+        (
+            '2a040814'
+        ),
+    ),
+    (
+        0x3266f0,
+        'a4fa0794',
+        (
+            'af3d0894'
+        ),
+    ),
+    (
+        0x535cc0,
+        None,
+        (
+            '410000b57910fb17281440391f310071600100541f4d0071400000546a10fb17'
+            '281840391f0d00714104005429a44039090400342aa800910600001428184039'
+            '1f0d007161030054291c40392a200091fd7bbda9fd030091f44f01a9f51300f9'
+            'f303092af4030aaa08198052880000b900278052f3b9ff97f50300aae103132a'
+            'e20314aa93f0ff97e00314aae103132aa2e20091a3d2009192f0ff97e00315aa'
+            'f51340f9f44f41a9fd7bc3a8c0035fd6e0031faac0035fd6294c40b93f510571'
+            '21010054fd7bbfa9fd030091222840f9013c40b967d2f79720008052fd7bc1a8'
+            'c0035fd6fd7bbea9cbfbf717fd7bbda9fd030091e00701a9e20f02a901198052'
+            '832a8052efbcff97e00741a9e20f42a9fd7bc3a8ebbcff17'
+        ),
+    ),
+)
+
+
+def sec_ril_iccid_impl(ctx, file, file_path: str, *args, **kwargs):
+    with open(file_path, 'rb+') as f:
+        data = bytearray(f.read())
+
+        for offset, old, new in SEC_RIL_ICCID_PATCH:
+            new = bytes.fromhex(''.join(new))
+            old = bytes(len(new)) if old is None else bytes.fromhex(old)
+            if data[offset:offset + len(new)] != old:
+                raise ValueError(
+                    f'{file_path}: unexpected bytes at {offset:#x}, '
+                    'not the A556EXXSJEZK2 libsec-ril'
+                )
+            data[offset:offset + len(new)] = new
+
+        f.seek(0)
+        f.write(data)
+
+    print(f'sec_ril_iccid: patched {file_path}')
+
+
+
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
@@ -86,7 +163,6 @@ blob_fixups: blob_fixups_user_type = {
     (
         'vendor/bin/hw/rild',
         'vendor/lib64/libril_sem.so',
-        'vendor/lib64/libsec-ril.so',
         'vendor/lib64/libsemnativecarrierfeature.so',
         'vendor/lib64/vendor.samsung.hardware.radio.bridge-V1-ndk.so',
         'vendor/lib64/vendor.samsung.hardware.radio.channel-V1-ndk.so',
@@ -95,6 +171,10 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/vendor.samsung.hardware.radio.network-V1-ndk.so',
         'vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so',
     ): ldapr_to_ldar(),
+    # LDAR plus the ICCID notification support the old modem firmware needs.
+    'vendor/lib64/libsec-ril.so': ldapr_to_ldar().call(
+        sec_ril_iccid_impl, need_tmp_dir=False
+    ),
     # exynos9820 specifics: rild needs SYS_ADMIN and has to bring the cbd
     # daemons back when it restarts. Stay a plain service (no apex update).
     'vendor/etc/init/vendor.samsung.rild.rc': blob_fixup()
