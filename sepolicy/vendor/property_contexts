@@ -1,6 +1,10 @@
 # Bluetooth
 vendor.bluetooth_fw_ver        u:object_r:vendor_bluetooth_prop:s0
 
+# RIL: libsec-ril persists its state in persist.ril.* (modem state at power off,
+# CP feature hash, sales network code, ...); rild may set them via rild.te.
+persist.ril.                   u:object_r:vendor_radio_prop:s0
+
 # Camera
 persist.vendor.sys.camera.     u:object_r:vendor_camera_prop:s0
 
