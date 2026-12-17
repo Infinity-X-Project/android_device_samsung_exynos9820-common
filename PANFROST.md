@@ -19,8 +19,9 @@ is split by responsibility:
 
 Option names are retained for existing product and device overrides. The
 vendor repository supplies the Mesa ARM/ARM64 libraries, and the ToF bridge
-pulls in its ARM64 Rusticl runtime where needed. PanVK is experimental and
-Vulkan is not advertised. The existing Samsung Memtrack service consumes
+pulls in its ARM64 Rusticl runtime where needed. PanVK is experimental on
+this GPU; `common.mk` advertises Vulkan 1.3, hardware level 0 and compute
+level 0. The existing Samsung Memtrack service consumes
 `total_gpu_mem`, `dma_buf_gpu_mem` and per-process `kprcs` under the GPU's
 platform-device sysfs directory. See the vendor Mesa README and Linaro
 Graphics `tools/PANFROST.md` for build tooling and diagnostics.
