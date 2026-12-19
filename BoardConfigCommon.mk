@@ -111,6 +111,28 @@ BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_SOURCE := kernel/samsung/exynos9820
 
+# Root provider of the Linux 4.14 kernel, chosen when building like build.sh:
+#   KSU_NEXT=y   KernelSU-Next Legacy
+#   FINA_SU=y    FinaSU
+#   neither      no root provider and no SUSFS (stock)
+# The choice is the config fragment of that name in the kernel's
+# arch/arm64/configs. It is added as an external fragment, because the
+# device BoardConfig assigns TARGET_KERNEL_CONFIG after this file and that
+# assignment would discard it.
+KSU_NEXT ?= n
+FINA_SU ?= n
+ifeq ($(KSU_NEXT):$(FINA_SU),y:y)
+$(error Set only one of KSU_NEXT=y and FINA_SU=y)
+else ifeq ($(KSU_NEXT):$(FINA_SU),y:n)
+TARGET_KERNEL_CONFIG_EXT += $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/kernelsu-next.config
+else ifeq ($(KSU_NEXT):$(FINA_SU),n:y)
+TARGET_KERNEL_CONFIG_EXT += $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/finasu.config
+else ifeq ($(KSU_NEXT):$(FINA_SU),n:n)
+TARGET_KERNEL_CONFIG_EXT += $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/stock.config
+else
+$(error KSU_NEXT and FINA_SU accept y or n)
+endif
+
 TARGET_KERNEL_CLANG_VERSION := r563880c
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/host/linux-x86/clang-$(TARGET_KERNEL_CLANG_VERSION)
 
