@@ -1,4 +1,6 @@
 ## Proc
+genfscon proc /sys/fs/protected_regular                                                                                u:object_r:proc_protected:s0
+genfscon proc /sys/fs/protected_fifos                                                                                  u:object_r:proc_protected:s0
 genfscon proc /sys/vm/swappiness                                                                                        u:object_r:proc_swappiness:s0
 
 ## Sysfs

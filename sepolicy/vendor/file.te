@@ -8,6 +8,7 @@ type ssm_efs_file, file_type;
 
 # proc types
 type proc_swappiness, fs_type, proc_type;
+type proc_protected, fs_type, proc_type;
 
 # sysfs types
 type sysfs_mmc_host, fs_type, sysfs_type;

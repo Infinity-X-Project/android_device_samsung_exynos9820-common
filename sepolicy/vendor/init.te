@@ -10,6 +10,10 @@ allow init kernel:system module_request;
 
 allow init sysfs_block_writable:file rw_file_perms;
 
+# init.rc sets fs.protected_regular and fs.protected_fifos; these sysctls
+# exist since Linux 4.19 and the platform policy does not label them.
+allow init proc_protected:file rw_file_perms;
+
 # A first-stage debug node may survive into a user-build second-stage init.
 allow init kmsg_debug_device:chr_file { relabelto w_file_perms };
 
