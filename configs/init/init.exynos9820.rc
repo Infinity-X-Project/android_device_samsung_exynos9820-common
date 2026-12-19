@@ -645,8 +645,8 @@ on boot
 
 # Ownership and permissions for SEC PERFORMANCE
     # PCIE
-    chown root system /sys/devices/platform/13ed0000.pcie0/pcie_sysfs
-    chmod 0664 /sys/devices/platform/13ed0000.pcie0/pcie_sysfs
+    chown root system /sys/devices/platform/13ed0000.pcie/pcie_sysfs
+    chmod 0664 /sys/devices/platform/13ed0000.pcie/pcie_sysfs
 
     #input booster
     chown system system /sys/class/input_booster/touch/level
