@@ -1,0 +1,10 @@
+# The DECON is the DRM device (card1). libdrm enumerates DRM devices through
+# /sys/dev/char/<major>:<minor>/device/uevent, which is the uevent file of the
+# parent platform device. Every graphics client reads it: SurfaceFlinger and
+# the boot animation (EGL), HWUI render threads of all apps (Mesa/Vulkan) and
+# system_server (display and power services).
+#
+# Only this one file gets the type: the generic sysfs label stays unreadable
+# for untrusted apps (app_neverallows.te), and the DECON attributes keep their
+# own labels.
+allow { surfaceflinger bootanim system_server appdomain -isolated_app_all } sysfs_decon_uevent:file r_file_perms;
