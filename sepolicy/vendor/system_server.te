@@ -1,1 +1,5 @@
 allow system_server sysfs_extcon:file r_file_perms;
+
+# BatteryService reads the live input current and voltage of the usb supply for the lockscreen charging text
+allow system_server sysfs_battery:dir r_dir_perms;
+allow system_server sysfs_battery:file r_file_perms;
