@@ -2,6 +2,7 @@
 #define LOG_TAG "wv_oemcrypto"
 
 #include <errno.h>
+#include <stdint.h>
 #include <fcntl.h>
 #include <linux/dma-heap.h>
 #include <log/log.h>
@@ -14,6 +15,42 @@
 
 #define SECMEM_DEV "/dev/s5p-smem"
 #define CRYPTO_HEAP "/dev/dma_heap/crypto"
+#define ION_DEV "/dev/ion"
+#define ION_CRYPTO_HEAP "crypto_heap"
+
+/*
+ * The 4.14 Exynos ION interface (drivers/staging/android/uapi/ion.h), for the
+ * legacy kernels, which have no dma-buf heaps. The stock library allocates its
+ * crypto buffers from the "crypto_heap" ION heap, without flags.
+ */
+struct ion_allocation_data {
+	uint64_t len;
+	uint32_t heap_id_mask;
+	uint32_t flags;
+	uint32_t fd;
+	uint32_t unused;
+};
+
+struct ion_heap_data {
+	char name[32];
+	uint32_t type;
+	uint32_t heap_id;
+	uint32_t reserved0;
+	uint32_t reserved1;
+	uint32_t reserved2;
+};
+
+struct ion_heap_query {
+	uint32_t cnt;
+	uint32_t reserved0;
+	uint64_t heaps;
+	uint32_t reserved1;
+	uint32_t reserved2;
+};
+
+#define ION_IOC_ALLOC		_IOWR('I', 0, struct ion_allocation_data)
+#define ION_IOC_HEAP_QUERY	_IOWR('I', 8, struct ion_heap_query)
+#define ION_MAX_HEAPS		32
 
 /* include/soc/samsung/secmem.h of the Exynos 9820 kernels */
 struct secfd_info {
@@ -103,18 +140,15 @@ int wv_secmem_release_crypto_lock(int smem_fd)
 	return 0;
 }
 
-int wv_cbuf_alloc(struct wv_cbuf *b, size_t size)
+/* Allocate from the dma-buf crypto heap; returns the buffer fd, or -1. */
+static int crypto_heap_alloc(size_t size)
 {
 	struct dma_heap_allocation_data alloc = {
 		.len = size,
 		.fd_flags = O_RDWR | O_CLOEXEC,
 	};
-	int heap, smem;
+	int heap = open(CRYPTO_HEAP, O_RDONLY | O_CLOEXEC);
 
-	memset(b, 0, sizeof(*b));
-	b->fd = -1;
-
-	heap = open(CRYPTO_HEAP, O_RDONLY | O_CLOEXEC);
 	if (heap < 0) {
 		ALOGE("open %s failed: %s", CRYPTO_HEAP, strerror(errno));
 		return -1;
@@ -125,7 +159,67 @@ int wv_cbuf_alloc(struct wv_cbuf *b, size_t size)
 		return -1;
 	}
 	close(heap);
-	b->fd = (int)alloc.fd;
+	return (int)alloc.fd;
+}
+
+/* Allocate from the ION crypto_heap (4.14 kernels); returns the buffer fd, or -1. */
+static int ion_crypto_alloc(size_t size)
+{
+	struct ion_heap_data heaps[ION_MAX_HEAPS];
+	struct ion_heap_query query = { .cnt = ION_MAX_HEAPS };
+	struct ion_allocation_data alloc = { .len = size };
+	uint32_t i;
+	int ion, id = -1;
+
+	ion = open(ION_DEV, O_RDONLY | O_CLOEXEC);
+	if (ion < 0) {
+		ALOGE("open %s failed: %s", ION_DEV, strerror(errno));
+		return -1;
+	}
+	memset(heaps, 0, sizeof(heaps));
+	query.heaps = (uint64_t)(uintptr_t)heaps;
+	if (ioctl(ion, ION_IOC_HEAP_QUERY, &query) < 0) {
+		ALOGE("ION heap query failed: %s", strerror(errno));
+		goto err;
+	}
+	for (i = 0; i < query.cnt && i < ION_MAX_HEAPS; i++) {
+		heaps[i].name[sizeof(heaps[i].name) - 1] = '\0';
+		if (!strcmp(heaps[i].name, ION_CRYPTO_HEAP) && heaps[i].heap_id < 32) {
+			id = (int)heaps[i].heap_id;
+			break;
+		}
+	}
+	if (id < 0) {
+		ALOGE("ION has no %s", ION_CRYPTO_HEAP);
+		goto err;
+	}
+	alloc.heap_id_mask = 1u << id;
+	if (ioctl(ion, ION_IOC_ALLOC, &alloc) < 0) {
+		ALOGE("ION %s alloc of %zu bytes failed: %s", ION_CRYPTO_HEAP, size,
+		      strerror(errno));
+		goto err;
+	}
+	close(ion);
+	return (int)alloc.fd;
+err:
+	close(ion);
+	return -1;
+}
+
+int wv_cbuf_alloc(struct wv_cbuf *b, size_t size)
+{
+	int smem;
+
+	memset(b, 0, sizeof(*b));
+	b->fd = -1;
+
+	/* Mainline kernels have the dma-buf crypto heap, 4.14 kernels ION. */
+	if (access(CRYPTO_HEAP, F_OK) == 0)
+		b->fd = crypto_heap_alloc(size);
+	else
+		b->fd = ion_crypto_alloc(size);
+	if (b->fd < 0)
+		return -1;
 	b->size = size;
 
 	b->va = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, b->fd, 0);
