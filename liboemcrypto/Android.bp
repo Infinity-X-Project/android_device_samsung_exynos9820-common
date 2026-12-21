@@ -1,0 +1,36 @@
+//
+// SPDX-FileCopyrightText: 2026 FrEeRuNnEr4EvEr
+// SPDX-License-Identifier: Apache-2.0
+//
+// OEMCrypto v15 for the Exynos 9820 Widevine trusted app (WVDRM), as a
+// 64-bit vendor library for the A14 Widevine HAL. The stock S10 library is
+// 32-bit only, and newer Samsung builds speak a newer trusted app protocol.
+//
+
+cc_library_shared {
+    name: "liboemcrypto",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: [
+        "src/oemcrypto_core.c",
+        "src/oemcrypto_decrypt.c",
+        "src/oemcrypto_generic.c",
+        "src/oemcrypto_keys.c",
+        "src/oemcrypto_misc.c",
+        "src/oemcrypto_session.c",
+        "src/oemcrypto_usage.c",
+        "src/oemcrypto_usage_legacy.c",
+        "src/secmem.c",
+        "src/tee.c",
+    ],
+    shared_libs: [
+        "libteecl",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+}

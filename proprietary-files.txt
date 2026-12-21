@@ -155,11 +155,12 @@ vendor/lib64/libcrypto-tm.so;FIX_SONAME|7291c0e41fa86b3739df0c0c20de21e88f43661a
 vendor/lib64/libssl-tm.so;FIX_SONAME|25d0fcea69b588a9a2eedd8549f62920c92e371f|8bacc6cc2bed44db75658dd59da1ae312a5c9a4a
 
 ## Widevine - from A145FXXS2AWF3
+# liboemcrypto is built from source (liboemcrypto/): the A14 one needs a newer
+# trusted app than the S10 firmware has.
 vendor/bin/hw/android.hardware.drm-service.widevine|0d963024f30414a40838f84863d8ae52a28c460b
 vendor/etc/init/android.hardware.drm-service.widevine.rc|54c79ef531c9c135fa234a8515b3d37f0e1ccc4d
 vendor/etc/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml|7e13b6628572b1cdd76351b744e2805d4e6f2dd9
 vendor/lib64/libwvaidl.so|85beebd186250057ecfcb8df164a75cf9e47b802
-vendor/lib64/liboemcrypto.so|96b0919d1123c3cbf40528d75f6fba1493951dda
 
 ## Wi-Fi
 vendor/etc/init/wifi.rc
