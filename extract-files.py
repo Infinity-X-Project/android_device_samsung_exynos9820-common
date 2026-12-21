@@ -188,9 +188,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('/data/nfc', '/data/vendor/nfc'),
     'vendor/lib64/libssl-tm.so': blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-tm.so'),
-    'vendor/lib/liboemcrypto.so': blob_fixup()
-        .add_needed('libshim_oemcrypto.so')
-        .binary_regex_replace(b'fopen', b'kopen'),
     'vendor/lib64/libsensorlistener.so': blob_fixup()
         .add_needed('libshim_sensorndkbridge.so'),
     (
@@ -199,8 +196,6 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-tm.so')
         .add_needed('libshim_crypto.so'),
-    'vendor/lib/libwvhidl.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-lite-3.9.1.so', 'libprotobuf-cpp-full-3.9.1.so'),
     (
         'vendor/lib/sensors.grip.so',
         'vendor/lib64/sensors.grip.so',
