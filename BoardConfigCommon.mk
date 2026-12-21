@@ -163,7 +163,9 @@ BOARD_RAMDISK_USE_XZ := true
 ## Recovery
 BOARD_INCLUDE_RECOVERY_DTBO := true
 BOARD_USES_FULL_RECOVERY_IMAGE := true
-TARGET_RECOVERY_PIXEL_FORMAT := ABGR_8888
+# minui packs ABGR_8888 as A:B:G:R but asks DRM for RGBA8888, which shows as a
+# solid red screen on the DRM backend. BGRA_8888 packs and requests ARGB8888.
+TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_exynos9820
 
 ## Releasetools
