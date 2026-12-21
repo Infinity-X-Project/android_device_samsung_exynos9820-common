@@ -893,7 +893,7 @@ on fs
 
 # Permission for DRM Key
     chown system system /mnt/vendor/efs/wv.keys
-    chmod 0644 /mnt/vendor/efs/wv.keys
+    chmod 0640 /mnt/vendor/efs/wv.keys
 
 on late-fs
     mount_all /vendor/etc/fstab.${ro.hardware} --late
