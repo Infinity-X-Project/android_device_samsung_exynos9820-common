@@ -110,7 +110,8 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # DRM
 PRODUCT_PACKAGES += \
-    android.hardware.drm-service.clearkey
+    android.hardware.drm-service.clearkey \
+    liboemcrypto
 
 # fastbootd
 PRODUCT_PACKAGES += \
