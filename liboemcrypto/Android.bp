@@ -24,7 +24,7 @@ cc_library_shared {
         "src/tee.c",
     ],
     shared_libs: [
-        "libteecl",
+        "//hardware/samsung:libteecl",
         "liblog",
     ],
     cflags: [
