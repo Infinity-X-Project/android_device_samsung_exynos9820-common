@@ -113,7 +113,7 @@ KSU_NEXT ?= n
 ifeq ($(KSU_NEXT),y)
 TARGET_KERNEL_CONFIG_EXT += $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/exynos9820-ksu-next.config
 else ifeq ($(KSU_NEXT),n)
-TARGET_KERNEL_CONFIG_EXT += $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/exynos9820-kazesu.config
+TARGET_KERNEL_CONFIG_EXT += $(TARGET_KERNEL_SOURCE)/arch/arm64/configs/exynos9820-finasu.config
 else
 $(error KSU_NEXT must be y or n)
 endif
