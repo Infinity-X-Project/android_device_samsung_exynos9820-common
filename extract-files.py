@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import re
 import struct
 
 from extract_utils.fixups_blob import (
@@ -70,6 +71,19 @@ def ldapr_to_ldar_impl(ctx, file, file_path: str, *args, **kwargs):
 
 def ldapr_to_ldar() -> blob_fixup:
     return blob_fixup().call(ldapr_to_ldar_impl, need_tmp_dir=False)
+
+
+# Keep the A55 RIL's private NDK library separate from the AIDL library
+# generated for sehradiomanager. The same-length names keep ELF offsets intact.
+A55_RADIO_NETWORK_SONAME = b'vendor.samsung.hardware.radio.net-a55-V1-ndk.so'
+RADIO_NETWORK_SONAME = b'vendor.samsung.hardware.radio.network-V1-ndk.so'
+
+
+def a55_radio_network_fixup() -> blob_fixup:
+    return ldapr_to_ldar().binary_regex_replace(
+        re.escape(RADIO_NETWORK_SONAME + b'\0'),
+        A55_RADIO_NETWORK_SONAME + b'\0',
+    )
 
 
 # The A55 libsec-ril no longer parses the two notifications the Exynos 9820
@@ -162,15 +176,15 @@ blob_fixups: blob_fixups_user_type = {
     # LDAPR, which the Exynos M4 cores lack, so those blobs need the LDAR fixup.
     (
         'vendor/bin/hw/rild',
-        'vendor/lib64/libril_sem.so',
         'vendor/lib64/libsemnativecarrierfeature.so',
         'vendor/lib64/vendor.samsung.hardware.radio.bridge-V1-ndk.so',
         'vendor/lib64/vendor.samsung.hardware.radio.channel-V1-ndk.so',
         'vendor/lib64/vendor.samsung.hardware.radio.data-V1-ndk.so',
         'vendor/lib64/vendor.samsung.hardware.radio.messaging-V1-ndk.so',
-        'vendor/lib64/vendor.samsung.hardware.radio.network-V1-ndk.so',
         'vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so',
     ): ldapr_to_ldar(),
+    'vendor/lib64/libril_sem.so': a55_radio_network_fixup(),
+    'vendor/lib64/vendor.samsung.hardware.radio.net-a55-V1-ndk.so': a55_radio_network_fixup(),
     # LDAR plus the ICCID notification support the old modem firmware needs.
     'vendor/lib64/libsec-ril.so': ldapr_to_ldar().call(
         sec_ril_iccid_impl, need_tmp_dir=False
