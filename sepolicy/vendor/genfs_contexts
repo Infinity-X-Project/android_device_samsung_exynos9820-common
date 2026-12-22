@@ -18,6 +18,7 @@ genfscon sysfs /devices/platform/15970000.speedy/i2c-16/16-0000/s2mps19-rtc/rtc/
 genfscon sysfs /devices/platform/15d60000.hsi2c/i2c-13/13-0066/max77705-charger/power_supply/max77705-charger/type      u:object_r:sysfs_battery:s0
 genfscon sysfs /devices/platform/15d60000.hsi2c/i2c-13/13-0066/max77705-charger/power_supply/otg/type                   u:object_r:sysfs_battery:s0
 genfscon sysfs /devices/platform/15d60000.hsi2c/i2c-13/13-0066/max77705-fuelgauge/power_supply/max77705-fuelgauge/type  u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/15d60000.hsi2c/i2c-14/14-0057/power_supply/pca9468-charger/type                        u:object_r:sysfs_battery:s0
 genfscon sysfs /devices/platform/15d60000.hsi2c/i2c-14/14-0066/max77705-charger/power_supply/max77705-charger/type      u:object_r:sysfs_battery:s0
 genfscon sysfs /devices/platform/15d60000.hsi2c/i2c-14/14-0066/max77705-charger/power_supply/otg/type                   u:object_r:sysfs_battery:s0
 genfscon sysfs /devices/platform/15d60000.hsi2c/i2c-14/14-0066/max77705-fuelgauge/power_supply/max77705-fuelgauge/type  u:object_r:sysfs_battery:s0
