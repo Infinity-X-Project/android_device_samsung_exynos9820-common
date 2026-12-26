@@ -148,6 +148,29 @@ def sec_ril_iccid_impl(ctx, file, file_path: str, *args, **kwargs):
     print(f'sec_ril_iccid: patched {file_path}')
 
 
+# libsec-ril reports the SMSC as "<digits>",145. Telephony picks the type of
+# address from a leading '+' and ignores the 145, so it hands the SMSC back as
+# an unknown (0x81) instead of an international (0x91) number and the network
+# rejects every outgoing SMS, over IMS as well as CS. Report +<digits>,145.
+# The value must not be blanked, as was done before ImsStack: it needs the SMSC.
+SEC_RIL_SMSC_FORMAT = (b'\0"%s",%d\0', b'\0+%s,%d\0\0')
+
+
+def sec_ril_smsc_impl(ctx, file, file_path: str, *args, **kwargs):
+    old, new = SEC_RIL_SMSC_FORMAT
+
+    with open(file_path, 'rb+') as f:
+        data = f.read()
+
+        if data.count(old) != 1:
+            raise ValueError(f'{file_path}: SMSC format string not found')
+
+        f.seek(0)
+        f.write(data.replace(old, new))
+
+    print(f'sec_ril_smsc: patched {file_path}')
+
+
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
@@ -171,10 +194,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/vendor.samsung.hardware.radio.network-V1-ndk.so',
         'vendor/lib64/vendor.samsung.hardware.radio.sim-V1-ndk.so',
     ): ldapr_to_ldar(),
-    # LDAR plus the ICCID notification support the old modem firmware needs.
-    'vendor/lib64/libsec-ril.so': ldapr_to_ldar().call(
-        sec_ril_iccid_impl, need_tmp_dir=False
-    ),
+    # LDAR plus the ICCID notification support the old modem firmware needs, and
+    # the '+' Telephony needs on the SMSC.
+    'vendor/lib64/libsec-ril.so': ldapr_to_ldar()
+        .call(sec_ril_iccid_impl, need_tmp_dir=False)
+        .call(sec_ril_smsc_impl, need_tmp_dir=False),
     # exynos9820 specifics: rild needs SYS_ADMIN and has to bring the cbd
     # daemons back when it restarts. Stay a plain service (no apex update).
     'vendor/etc/init/vendor.samsung.rild.rc': blob_fixup()
